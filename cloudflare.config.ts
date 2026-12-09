@@ -1,13 +1,11 @@
-import { bindings, defineConfig } from "cf/config";
-import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+import { defineConfig } from "cf/config";
 
 export default defineConfig({
 	worker: {
-		name: "prj003",
+		name: "mathquiz",
 		compatibilityDate: "2026-12-07",
-		entrypoint,
-		env: {
-			WORLD: bindings.text("World"),
+		assets: {
+			notFoundHandling: "single-page-application",
 		},
 	},
 });
