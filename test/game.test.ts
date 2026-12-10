@@ -75,7 +75,7 @@ describe("problem generation", () => {
 		expect(multiplications).toBeGreaterThan(1_000);
 	});
 
-	it("builds three unique positive choices containing the answer", () => {
+	it("builds three unique positive choices sorted smallest to largest", () => {
 		const random = seededRandom(21);
 
 		for (let i = 0; i < 3_000; i++) {
@@ -86,6 +86,7 @@ describe("problem generation", () => {
 			expect(new Set(choices).size).toBe(3);
 			expect(choices).toContain(problem.answer);
 			expect(choices.filter((choice) => choice === problem.answer)).toHaveLength(1);
+			expect(choices).toEqual([...choices].sort((a, b) => a - b));
 
 			for (const choice of choices) {
 				expect(Number.isInteger(choice)).toBe(true);

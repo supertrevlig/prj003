@@ -51,7 +51,7 @@ function shuffle<T>(values: T[], random: () => number): T[] {
 	return values;
 }
 
-/** Build three unique, positive choices: the answer plus two nearby distractors. */
+/** Build three unique, positive choices sorted smallest to largest: the answer plus two nearby distractors. */
 export function createChoices(problem: Problem, random: () => number = Math.random): number[] {
 	const candidates = new Set<number>();
 	const offsets =
@@ -71,5 +71,5 @@ export function createChoices(problem: Problem, random: () => number = Math.rand
 		if (next !== undefined) choices.push(next);
 	}
 
-	return shuffle(choices, random);
+	return choices.toSorted((a, b) => a - b);
 }
